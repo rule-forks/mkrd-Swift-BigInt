@@ -41,7 +41,7 @@ Where another dependency still takes the original, the root package also sets a 
 swift package config set-mirror --original https://github.com/mkrd/Swift-BigInt.git --mirror https://github.com/rule-forks/mkrd-swift-bigint
 ```
 
-This works for a dependency that writes `.product(name: "BigNumber", package: "Swift-BigInt")` only where the mirror's name matches what it writes; otherwise that dependency must change its manifest first.
+This works for a dependency that writes `.product(name: "BigNumber", package: "Swift-BigInt")`. Without the mirror SwiftPM refuses two packages with the same module.
 
 Name the branch `main`: there are no version tags until rule.codes' packages have theirs. It builds with Swift 6.4 for Linux and for macOS, iOS, tvOS, watchOS and visionOS 27.
 
