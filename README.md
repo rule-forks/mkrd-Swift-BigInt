@@ -1,255 +1,67 @@
-# Swift-BigInt
-Swift-BigInt is a lightweight, and easy-to-use, arbitrary precision arithmetric library for Swift 5. 
+# mkrd-Swift-BigInt
 
-It supports whole Numbers (BInt) and Fractions (BDouble) with most of the common math operators. Optimized mathematical functions like factorial or gcd are also implemented and are accessible through BIntMath. For more details, please continue reading.
+Building this package gives a work under the AGPL 3.0 (`LICENSE`) or under rule.codes' commercial licence, sold at https://rule.codes.
 
-Some benchmarks are located in Benchmarks.swift, note that these are more than 10 times faster in the release mode, compared to the debug mode of Xcode.
+A fork of `mkrd/Swift-BigInt`. Not affiliated with `mkrd`.
 
-# Survey Time!
+The API of Marcel Kröker's [Swift-BigInt](https://github.com/mkrd/Swift-BigInt) 2.4.0, the module `BigNumber` with `BInt` and `BDouble`, over rule.codes' [integer](https://github.com/rule-codes/integer).
 
-[Survey Link](https://forms.gle/9ycR8eUEsCenvMUn7)
+Code that is written against the original builds against this package when its manifest changes the lines below. The module is still `BigNumber`, and the original's own tests pass against it.
 
-We want to hear your opinion about Swift BigInt! If you have a few minutes, please help us with answering a few questions about how you use this project, and tell us your opinion about it. The survey is completely anonymous, and will be used to evaluate which features will be prioritized in the future.
+| The original's name | What gives it here |
+|---|---|
+| Addition, subtraction, multiplication, division, powers, greatest common divisor, shifts and bit operations of whole numbers | `Integer` and `Integer.Natural` of integer |
+| Text in a radix up to 36, conversion to and from bytes | integer; the original's signs, prefixes and case rules are kept here |
+| Text in radix 37 to 62 | the original's alphabet, over integer's arithmetic |
+| `BDouble`: its parts, rounding, decimal expansion and roots | the original's code, over integer's arithmetic |
 
-
-
-
-# Installation
-
-## Drag and Drop
-One of the main goals of this library is to be lightweight and independent.
-
-Simply drag and drop `Swift-Big-Number-Core.swift` from the `sources` folder into your project!
-
-Yes, it's that easy :)
-
-
-## Swift Package Manager
-
-You can use the [Swift Package Manager](https://swift.org/package-manager/) and specify the  package dependency in your `Package.swift` file by adding this:
-```
-.package(url: "https://github.com/mkrd/Swift-BigInt.git", from: "2.0.0")
-```
-
-```
-import BigNumber
-```
-
-
-## CocoaPods
-
-Put the following in your Podfile:
-```
-pod 'Swift-BigInt', '~> 2.0'
-```
-
-```
-import BigNumber
-```
-
-
-# Compatibility
-It is recommended to use Xcode 9+ and Swift 4+. Issues have been reported with older versions, so you might want to use an older version of this library if you can't update.
-
-
-# Getting Started
-Here is a small example, to showcase some functionalities of this library. If you want to learn more, please continue reading the Usage section below.
+As in the original, `words`, `bitWidth` and the bit operations read the magnitude: they are not two's complement. None of the arithmetic runs in constant time: do not use it on secrets.
 
 ```swift
-let a = BInt(12)
-let b = BInt("-10000000000000000000000000000000000000000000000000000000000000000")!
+// The original
+.package(url: "https://github.com/mkrd/Swift-BigInt", from: "2.4.0")
+.product(name: "BigNumber", package: "Swift-BigInt")
 
-print(b)
->>> -10000000000000000000000000000000000000000000000000000000000000000
-
-print(-a * b)
->>> 120000000000000000000000000000000000000000000000000000000000000000
-
-print(BInt(200).factorial())
->>> 788657867364790503552363213932185062295135977687173263294742533244359449963403342920304284011984623904177212138919638830257642790242637105061926624952829931113462857270763317237396988943922445621451664240254033291864131227428294853277524242407573903240321257405579568660226031904170324062351700858796178922222789623703897374720000000000000000000000000000000000000000000000000
+// This fork
+.package(url: "https://github.com/rule-forks/mkrd-swift-bigint", branch: "main")
+.product(name: "BigNumber", package: "mkrd-swift-bigint")
 ```
 
-# Usage
+On Apple platforms the manifest also declares at least version 27 for each platform it builds for, because this package does:
 
-## BInt
-
-### Initialization
-You initialize BInt with `Int`, `UInt`, and `String`. If you use a `String`, the initialized `BInt` will be an optional type, which will be empty if the `String` does not contain an valid number.
-
-```
-BInt(Int)
-BInt(UInt)
-BInt(String)?
-BInt(String, radix: Int)?
-```
-
-### Examples
 ```swift
-let a = BInt(12)
-print(a)
->>> 12
-
-
-let b = BInt("-234324176583764598326758236587632649181349105368042856028465298620328782652623")
-print(b!)
->>> -234324176583764598326758236587632649181349105368042856028465298620328782652623
-
-
-let invalid = BInt("I'm not a number")
-if let c = invalid {
-  print(c)
-} else {
-  print("Not a valid number!")
-}
->>> Not a valid number!
-
-
-let d = BInt("fff", radix: 16)
-print(d)
->>> 4095
+platforms: [.macOS("27.0"), .iOS("27.0")]
 ```
 
-### BInt offers these struct methods
-```swift
-let big = BInt("-143141341")!
+SwiftPM names a package by the last part of its URL, so the `package:` name changes in every product the manifest takes from it. A target that takes the original by the name `"BigNumber"` alone also changes to `.product(…)` as above.
 
-big.description // Returns "-143141341"
-=> print(big) // prints "-143141341"
+Where another dependency still takes the original, the root package also sets a mirror, with the original's URL exactly as that dependency writes it, `.git` included:
 
-big.toInt() // returns -143141341 (only works when Int.min <= big <= Int.max)
-
-big.isPositive() // Returns false
-big.isNegative() // Returns true
-big.isZero() // Returns false
-
-big.negate() // Returns noting, but negates the BInt (mutating func)
-
-big.rawData() // Returns internal structure
+```sh
+swift package config set-mirror --original https://github.com/mkrd/Swift-BigInt.git --mirror https://github.com/rule-forks/mkrd-swift-bigint
 ```
 
-## The following Operators work with BInt
-```swift
-// Operating on Int and BInt result in a typecast to BInt
+This works for a dependency that writes `.product(name: "BigNumber", package: "Swift-BigInt")` only where the mirror's name matches what it writes; otherwise that dependency must change its manifest first.
 
-// Addition
-BIntOrInt  +  BIntOrInt // Returns BInt
-BIntOrInt  += BIntOrInt
+Name the branch `main`: there are no version tags until rule.codes' packages have theirs. It builds with Swift 6.4 for Linux and for macOS, iOS, tvOS, watchOS and visionOS 27.
 
-//Subtraction
-BIntOrInt -  BIntOrInt // Returns BInt
-BIntOrInt -= BIntOrInt
+No rule.codes package depends on this one.
 
-// Multiplication
-BIntOrInt *  BIntOrInt // Returns BInt
-BIntOrInt *= BIntOrInt
+## What differs from Swift-BigInt 2.4.0
 
-// Exponentiation
-BInt ** Int       // Returns BInt to the power of Int
+`rule codes fork input` gives both packages the same inputs, made from a seed by `Tests/Same Input`, and finds the differences listed as inputs below and no other. In each of them the original gives a wrong result, does not end or crashes.
 
-// Modulo
-BIntOrInt  %  BIntOrInt // Returns BInt
-BInt       %= BInt
+Two more cannot be given to both: the original's `trailingZeroBitCount` of zero never ends, here it is the bit width; `BDouble(Int.min)` ends the program there and is a value here.
 
-// Division
-BInt /  BInt // Returns BInt
-BInt /= BInt
+- input `a negative number in quotientAndRemainder`: the original drops both signs, so -7 by 2 gives 3 and 1, although its own `/` and `%` give -3 and -1. Here all four agree, as `BinaryInteger` states.
+- input `a zero with a sign`: the original makes a negative zero, for example from the text `-00`, from `BInt(-1) >> 1` or from `BDouble(0, over: -1)`. It is unequal to zero there. Here zero has no sign.
+- input `a zero limb above the highest`: `BDouble(sign:numerator:denominator:)` with a zero word on top makes a value there that is unequal to the same number without it. Here both are one value.
+- input `a negative shift count`: `<<` and `>>` with a negative count call each other until the program crashes. Here they shift the other way.
+- input `a plus sign among the digits`: in radix 26 and below the original takes a `+` at the start of a chunk of digits and gives a wrong number. Here the text is refused, as for any other place of the sign.
+- input `the bytes of a negative number`: `getBytes()` never ends there. Here it gives the bytes of the magnitude.
+- missing `Benchmarks.*`: the original's own benchmark program, a target that no product holds, so no user can import it. It reads internals of the original's engine.
+- added `BInt.encode(to:)`: the original has it too, written by the compiler. The encoded form is the same.
 
+## License
 
-// Comparing
-BInt == BInt
-BInt != BInt
-BInt <  BInt
-BInt <= BInt
-BInt >  BInt
-BInt >= BInt
-```
-
-### Implemented BInt math functions
-```swift
-fact(Int) // Returns factorial as BInt
-
-gcd(BInt, BInt) // Returns greatest common divisor as BInt
-
-lcm(BInt, BInt) // Returns lowest common multiple as BInt
-
-permutations(BInt, BInt) // Returns BInt
-
-combinations(BInt, BInt) // Returns BInt
-```
-
-## BDouble
-
-### BDouble allows these constructors
-```swift
-BDouble(Int)
-BDouble(Double)
-BDouble(String)?
-BDouble(Int, over: Int)
-BDouble(String, over: String)?
-BDouble(String, radix: Int)?
-```
-
-### Examples
-```swift
-let integer = BDouble(221)
-let double = BDouble(1.192)
-let fraction = BDouble(3, over: 4)
-let stringFraction = BDouble("1" over: "3421342675925672365438867862653658268376582356831563158967")!
-```
-
-### BDouble offers these struct methods
-```swift
-let bigD = BDouble(-12.32)
-
-bigD.description // Returns "-308/25"
-=> print(bigD) // prints "-308/25"
-
-
-bigD.minimize() // Divides numerator and denominator by their gcd for storage and operation efficiency, usually not necessary, because of automatic minimization
-
-bigD.rawData() // Returns internal structure
-```
-
-## The following Operators work with BDouble
-```swift
-// Needs more operators, interoperability with BInt
-
-// Addition
-BDouble + BDouble // Returns BDouble
-
-// Subtraction
-BDouble - BDouble // Returns BDouble
-
-// Multiplication
-BDouble * BDouble // Returns BDouble
-
-// Division
-BDouble / BDouble // Returns BDouble
-
-// Comparing
-BDouble < BDouble
-/*
-Important:
-a < b <==> b > a
-a <= b <==> b >= a
-but:
-a < b <==> !(a >= b)
-a <= b <==> !(a > b)
-*/
-
-// More will follow
-```
-
-
-
-# About performance
-BInt about twice as fast as mini-gmp, as of now (not counting the normal gmp, because it needs to be installed and is not portable). For example, BInt can add numbers about 2 times faster than GMP (272ms vs 530ms for fib(100,000)), and multiplication is more than twice as fast. When given the task of calculating and printing factorials successively, BInt performs significantly better than GMP. In addition, GMP is significantly harder to use, while BInt offers an intuitive interface.
-
-
-
-# Contributing
-1. Fork it!
-2. Create your feature branch: `git checkout -b my-new-feature`
-3. Commit your changes: `git commit -am 'Add some feature'`
-4. Push to the branch: `git push origin my-new-feature`
-5. Submit a pull request :D
+This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, the tests, the helpers in `Tests/MGTools` and the code of `BDouble` are Marcel Kröker's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the original keeps its header.
