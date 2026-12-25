@@ -19,11 +19,14 @@ extension Input {
         return input
     }
 
-    var withoutInnerPlus: Input {
+    var withoutInnerSigns: Input {
         var input = self
-        let signs = text.prefix { $0 == "-" }
-        let rest = text.dropFirst(signs.count)
-        input.text = String(signs) + String(rest.prefix(1)) + rest.dropFirst().filter { $0 != "+" }
+        let sign = text.first == "-" ? "-" : ""
+        var rest = text.dropFirst(sign.count)
+        // One `+` before the first digit is read on both sides.
+        let plus = rest.first == "+" ? "+" : ""
+        rest = rest.dropFirst(plus.count)
+        input.text = sign + plus + rest.filter { $0 != "+" && $0 != "-" }
         return input
     }
 
@@ -54,7 +57,7 @@ Same(
         ("a negative number in quotientAndRemainder", { $0.positiveDivision }),
         ("a zero with a sign", { $0.unsignedZero }),
         ("a negative shift count", { $0.forwardShift }),
-        ("a plus sign among the digits", { $0.withoutInnerPlus }),
+        ("a sign among the digits", { $0.withoutInnerSigns }),
         ("the bytes of a negative number", { $0.positiveExport }),
         ("a zero limb above the highest", { $0.trimmedParts }),
     ],

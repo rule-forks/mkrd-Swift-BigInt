@@ -57,7 +57,7 @@ Two more cannot be given to both: the original's `trailingZeroBitCount` of zero 
 - input `a zero with a sign`: the original makes a negative zero, for example from the text `-00`, from `BInt(-1) >> 1` or from `BDouble(0, over: -1)`. It is unequal to zero there. Here zero has no sign.
 - input `a zero limb above the highest`: `BDouble(sign:numerator:denominator:)` with a zero word on top makes a value there that is unequal to the same number without it. Here both are one value.
 - input `a negative shift count`: `<<` and `>>` with a negative count call each other until the program crashes. Here they shift the other way.
-- input `a plus sign among the digits`: in radix 26 and below the original takes a `+` at the start of a chunk of digits and gives a wrong number. Here the text is refused, as for any other place of the sign.
+- input `a sign among the digits`: in radix 26 and below the original reads a sign at the start of a chunk of digits, so `--0` is a negative zero and a `+` further in gives a wrong number. Here the text is refused, as for any other place of a sign.
 - input `the bytes of a negative number`: `getBytes()` never ends there. Here it gives the bytes of the magnitude.
 - missing `Benchmarks.*`: the original's own benchmark program, a target that no product holds, so no user can import it. It reads internals of the original's engine.
 - added `BInt.encode(to:)`: the original has it too, written by the compiler. The encoded form is the same.
