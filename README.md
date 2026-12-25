@@ -47,11 +47,11 @@ Name the branch `main`: there are no version tags until rule.codes' packages hav
 
 No rule.codes package depends on this one.
 
-## What differs from Swift-BigInt 2.4.0
-
 `rule codes fork input` gives both packages the same inputs, made from a seed by `Tests/Same Input`, and finds the differences listed as inputs below and no other. In each of them the original gives a wrong result, does not end or crashes.
 
 Two more cannot be given to both: the original's `trailingZeroBitCount` of zero never ends, here it is the bit width; `BDouble(Int.min)` ends the program there and is a value here.
+
+## What differs from Swift-BigInt 2.4.0
 
 - input `a negative number in quotientAndRemainder`: the original drops both signs, so -7 by 2 gives 3 and 1, although its own `/` and `%` give -3 and -1. Here all four agree, as `BinaryInteger` states.
 - input `a zero with a sign`: the original makes a negative zero, for example from the text `-00`, from `BInt(-1) >> 1` or from `BDouble(0, over: -1)`. It is unequal to zero there. Here zero has no sign.
