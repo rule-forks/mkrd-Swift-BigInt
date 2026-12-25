@@ -359,18 +359,23 @@ extension BDouble {
     }
 
     public var sizeDescription: String {
-        let bits = self.size
+        let bits = Int64(self.size)
 
         if bits < 8_000 {
-            return String(format: "%.1f b", Double(bits) / 8.0)
+            return Self.tenths(bits, per: 8) + " b"
         }
         if bits < 8_000_000 {
-            return String(format: "%.1f kb", Double(bits) / 8_000.0)
+            return Self.tenths(bits, per: 8_000) + " kb"
         }
-        if UInt64(bits) < UInt64(8_000_000_000.0) {
-            return String(format: "%.1f mb", Double(bits) / 8_000_000.0)
+        if bits < 8_000_000_000 {
+            return Self.tenths(bits, per: 8_000_000) + " mb"
         }
-        return String(format: "%.1f gb", Double(bits) / 8_000_000_000.0)
+        return Self.tenths(bits, per: 8_000_000_000) + " gb"
+    }
+
+    private static func tenths(_ bits: Int64, per unit: Int64) -> String {
+        let tenths = (bits * 10 + unit / 2) / unit
+        return "\(tenths / 10).\(tenths % 10)"
     }
 
     public func rawData() -> (sign: Bool, numerator: [UInt64], denominator: [UInt64]) {
