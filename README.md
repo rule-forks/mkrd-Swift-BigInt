@@ -64,4 +64,4 @@ Two more cannot be given to both: the original's `trailingZeroBitCount` of zero 
 
 ## License
 
-This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, the tests, the helpers in `Tests/MGTools` and the code of `BDouble` are Marcel Kröker's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the original keeps its header.
+This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, the tests, the helpers in `Sources/MGTools` and the code of `BDouble` are Marcel Kröker's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the original keeps its header.

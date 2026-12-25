@@ -24,13 +24,12 @@ let package = Package(
                 .product(name: "Integer", package: "integer")
             ]
         ),
-        // The helpers that only the original's tests use.
+        // The original's helpers, which only its tests use.
         .target(
             name: "MGTools",
             dependencies: [
                 .target(name: "BigNumber")
             ],
-            path: "Tests/MGTools",
             exclude: ["Info.plist"],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
