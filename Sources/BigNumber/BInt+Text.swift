@@ -49,7 +49,7 @@ extension BInt {
     public func asString(radix: Int) -> String {
         if value.isZero { return "0" }
         precondition(radix >= 2, "BInt.asString: Base too small, should be between 2 and 62")
-        if radix <= 36 { return value.description(radix: radix) }
+        if radix <= 36, let text = value.description(radix: radix) { return text }
 
         let divisor = Integer.Natural(UInt(radix))
         var rest = value.magnitude

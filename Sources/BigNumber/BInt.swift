@@ -142,7 +142,7 @@ extension BInt {
     }
 
     public var bitWidth: Int {
-        words.count * UInt.bitWidth
+        max(1, (value.magnitude.length + UInt.bitWidth - 1) / UInt.bitWidth) * UInt.bitWidth
     }
 
     public func signum() -> BInt {

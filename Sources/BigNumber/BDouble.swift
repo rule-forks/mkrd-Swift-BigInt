@@ -26,7 +26,7 @@ public struct BDouble:
     }
 
     public init(_ src: BInt) {
-        self.init(src, over: BInt(1))
+        self.init(sign: src.sign, numerator: src.limbs, denominator: [1])
     }
 
     public init(sign: Bool, numerator: Limbs, denominator: Limbs) {
@@ -402,8 +402,8 @@ extension BDouble {
             self.numerator = numerator.divided(into: gcd).quotient.limbs
             self.denominator = denominator.divided(into: gcd).quotient.limbs
         } else {
-            self.numerator = numerator.limbs
-            self.denominator = denominator.limbs
+            if self.numerator.count > 1, self.numerator.last == 0 { self.numerator = numerator.limbs }
+            if self.denominator.count > 1, self.denominator.last == 0 { self.denominator = denominator.limbs }
         }
     }
 
