@@ -62,8 +62,8 @@ Two more cannot be given to both: the original's `trailingZeroBitCount` of zero 
 - input `a sign among the digits`: in radix 26 and below the original reads a sign at the start of a chunk of digits, so `--0` is a negative zero and a `+` further in gives a wrong number. Here the text is refused, as for any other place of a sign.
 - input `the bytes of a negative number`: `getBytes()` never ends there. Here it gives the bytes of the magnitude.
 - missing `Benchmarks.*`: the original's own benchmark program, a target that no product holds, so no user can import it. It reads internals of the original's engine.
-- allocates `BigNumber.BInt.rawValue`: 1 here, 0 in the original. A small number is held without heap memory, so the array of its limbs, which the original allocates when it makes the number, is made when it is read. Holding it ready would make `+=` and other arithmetic allocate more than the original.
-- allocates `BigNumber.BDouble.init(_: BInt, over: BInt)`: 2 here, 1 in the original. It reads the limbs of both numbers, and their arrays are made then, for the same cause.
+- allocates `BigNumber.BInt.rawValue`: 1 against 0: a small number is held without heap memory, so the array of its limbs, which the original allocates when it makes the number, is made when it is read. Holding it ready would make `+=` and other arithmetic allocate more than the original.
+- allocates `BigNumber.BDouble.init(_: BInt, over: BInt)`: 2 against 1: it reads the limbs of both numbers, and their arrays are made then, for the same cause.
 - added `BInt.encode(to:)`: the original has it too, written by the compiler. The encoded form is the same.
 
 ## License
