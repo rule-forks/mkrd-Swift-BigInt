@@ -1,8 +1,8 @@
 # mkrd-Swift-BigInt
 
-Building this package gives a work under the AGPL 3.0 (`LICENSE`) or under rule.codes' commercial licence, sold at https://rule.codes.
+A fork of [mkrd/Swift-BigInt](https://github.com/mkrd/Swift-BigInt) 2.4.0: its API over rule.codes' packages. Not affiliated with mkrd.
 
-A fork of `mkrd/Swift-BigInt`. Not affiliated with `mkrd`.
+The original is the work of mkrd, under the MIT licence, and is available at the link above. Its code in this fork keeps that licence and its notice (`LICENSE-MIT`). rule.codes' own code is under the AGPL 3.0 only, so the package as a whole is under the AGPL 3.0 (`LICENSE`), or under the [commercial licence](https://rule.codes/licence), which is not on sale yet.
 
 The API of Marcel Kröker's [Swift-BigInt](https://github.com/mkrd/Swift-BigInt) 2.4.0, the module `BigNumber` with `BInt` and `BDouble`, over rule.codes' [integer](https://github.com/rule-codes/integer).
 
@@ -66,6 +66,11 @@ Two more cannot be given to both: the original's `trailingZeroBitCount` of zero 
 - allocates `BigNumber.BDouble.init(_: BInt, over: BInt)`: 2 against 1: it reads the limbs of both numbers, and their arrays are made then, for the same cause.
 - added `BInt.encode(to:)`: the original has it too, written by the compiler. The encoded form is the same.
 
+## Notice
+
+The names, the tests, the helpers in `Sources/MGTools` and the code of `BDouble` are Marcel Kröker's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the original keeps its header.
+
 ## License
 
-This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, the tests, the helpers in `Sources/MGTools` and the code of `BDouble` are Marcel Kröker's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the original keeps its header.
+- rule.codes' own code: the AGPL 3.0 only (`LICENSE`), or the [commercial licence](https://rule.codes/licence), which is not on sale yet.
+- The original's code: the MIT licence (`LICENSE-MIT`).
