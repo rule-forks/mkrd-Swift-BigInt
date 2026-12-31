@@ -64,6 +64,7 @@ Two more cannot be given to both: the original's `trailingZeroBitCount` of zero 
 - missing `Benchmarks.*`: the original's own benchmark program, a target that no product holds, so no user can import it. It reads internals of the original's engine.
 - allocates `BigNumber.BInt.rawValue`: 1 against 0: a small number is held without heap memory, so the array of its limbs, which the original allocates when it makes the number, is made when it is read. Holding it ready would make `+=` and other arithmetic allocate more than the original.
 - allocates `BigNumber.BDouble.init(_: BInt, over: BInt)`: 2 against 1: it reads the limbs of both numbers, and their arrays are made then, for the same cause.
+- allocates `BigNumber.BInt.encode(to:)`: 11 against 10: it writes the array of the limbs, which is made when it is read, for the same cause.
 - added `BInt.encode(to:)`: the original has it too, written by the compiler. The encoded form is the same.
 
 ## Notice
